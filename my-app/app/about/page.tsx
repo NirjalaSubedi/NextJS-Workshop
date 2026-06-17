@@ -1,7 +1,13 @@
-import React from 'react'
+import React from 'react';
 
-export default function page() {
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export default async function AboutPage() {
+  await delay(1500);
+
   return (
-    <div>this is about page </div>
-  )
+    <div className="p-10">
+      <h1 className="text-3xl font-bold text-red-500">This is about page</h1>
+    </div>
+  );
 }
