@@ -1,6 +1,7 @@
 import products from "@/lib/data";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 interface PageProps {
     params: Promise<{ id: string }>;
@@ -11,15 +12,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     const product = products.find((p) => p.id === parseInt(id));
 
     if (!product) {
-        return (
-            <div className="flex flex-col items-center justify-center h-screen bg-gray-50">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">Product Not Found</h2>
-                <p className="text-gray-500 mb-4">The item you are looking for does not exist.</p>
-                <Link href="/products" className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
-                    Back to Products
-                </Link>
-            </div>
-        );
+        notFound();
     }
 
     return (
@@ -28,8 +21,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 
                 <div className="relative w-full h-80 bg-gray-100 rounded-xl overflow-hidden shadow-inner">
                     <Image
-                        src={product.image}
-                        alt={product.name}
+                        src={product?.image}
+                        alt={product?.name}
                         fill
                         className="object-contain p-4 mix-blend-multiply"
                         priority
